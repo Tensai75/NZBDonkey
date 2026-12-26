@@ -1,3 +1,10 @@
+# [1.9.0](https://github.com/Tensai75/NZBDonkey/compare/v1.8.0...v1.9.0) (2026-12-26)
+
+
+### Features
+
+* add authenticated NZBKing search support ([b52eaf6](https://github.com/Tensai75/NZBDonkey/commit/b52eaf6f7b87097b76fddf2441c33deab7ddaa79)), closes [#153](https://github.com/Tensai75/NZBDonkey/issues/153)
+
 # [1.8.0](https://github.com/Tensai75/NZBDonkey/compare/v1.7.0...v1.8.0) (2026-10-21)
 
 
