@@ -440,6 +440,7 @@
     "unknownError": "unbekannter Fehler",
     "noSearchResults": "keine Suchmaschine lieferte ein Resultat",
     "errorWhileSearching": "Fehler bei der Suche nach Header \"$1\": $2 ",
+    "searchEngineRateLimited": "Die Suchmaschine \"$1\" begrenzt Anfragen vorübergehend. Bitte später erneut versuchen.",
     "skippedByUser": "Bearbeitung durch Benutzer übersprungen",
     "errorWhileProcessing": "Fehler während der Bearbeitung der NZB-Datei: $1",
     "noActiveTargets": "keine aktiven NZB-Dateiziele",
@@ -452,6 +453,7 @@
     "invalidNzblnkLink": "ungültiger NZBLNK",
     "settingsWereNotPreserved": "Es konnten nicht alle Einstellungen der vorherigen Version migriert werden und es gibt neue Optionen",
     "hostPermissionsRequired": "NZBDonkey benötigt die Berechtigung, auf alle Webseiten zugreifen zu dürfen, um ordnungsgemäss zu funktionieren.",
-    "settingsMigrationError": "die Migration der Einstellungen ist fehlgeschlagen"
+    "settingsMigrationError": "die Migration der Einstellungen ist fehlgeschlagen",
+    "settingsNZBKingRemoved": "Die Suchmaschine NZBKing wurde entfernt und muss mit Benutzername und Passwort erneut hinzugefügt werden"
   }
 }

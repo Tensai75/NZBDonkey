@@ -26,7 +26,7 @@ export type SearchEngine = {
   icon?: string
 }
 
-export type EngineType = 'defaultEngine' | 'easyNewsEngine'
+export type EngineType = 'defaultEngine' | 'easyNewsEngine' | 'nzbKingEngine'
 
 export const use = async () => useSettings<Settings>({ name, defaults: defaultSettings })
 export const get = async () => getSettings<Settings>({ name, defaults: defaultSettings })

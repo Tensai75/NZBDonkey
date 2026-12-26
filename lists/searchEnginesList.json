@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "data": [
     {
       "type": "defaultEngine",
@@ -65,11 +65,13 @@
       "icon": "https://binsearch.info/favicon.ico"
     },
     {
-      "type": "defaultEngine",
+      "type": "nzbKingEngine",
       "name": "NZBKing",
       "isActive": true,
       "isDefault": true,
       "settings": {
+        "username": "",
+        "password": "",
         "searchURL": "https://nzbking.com/?q=%s",
         "responseType": "html",
         "searchPattern": "href=\"\\/details:(.*?)\\/\"",

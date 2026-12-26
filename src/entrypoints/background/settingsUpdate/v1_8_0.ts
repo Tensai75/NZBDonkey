@@ -1,6 +1,6 @@
 import {
   getSettings as getInterceptionSettings,
-  saveSettings as saveInterceptionSettings
+  saveSettings as saveInterceptionSettings,
 } from '@/services/interception'
 
 export default async function (): Promise<void> {
@@ -15,7 +15,7 @@ async function migrateInterceptionSettings() {
       domain.clickListenerFilterOptions = {
         classes: [],
         attributes: [],
-        contentRegExp: "",
+        contentRegExp: '',
       }
     }
   })

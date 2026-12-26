@@ -1,8 +1,10 @@
 export * as defaultEngine from './defaultEngine'
 export * as easyNewsEngine from './easyNewsEngine'
+export * as nzbKingEngine from './nzbKingEngine'
 
 export { type Settings as DefaultSearchEngineSettings } from './defaultEngine/settings'
 export { type Settings as EasyNewSearchsEngineSettings } from './easyNewsEngine/settings'
+export { type Settings as NzbKingEngineSettings } from './nzbKingEngine/settings'
 
 export {
   defaultSettings,

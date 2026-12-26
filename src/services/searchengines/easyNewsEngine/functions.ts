@@ -14,6 +14,10 @@ const OPTIONS: FetchOptions = {
   timeout: 60000,
 }
 
+export const testEngine = async (header: string, settings: SearchEngine): Promise<NZBObject> => {
+  return getNZB(header, settings)
+}
+
 export const getNZB = async (header: string, settings: SearchEngine): Promise<NZBObject> => {
   const engine = settings as EngineWithSettings
   const options = setOptions(engine)

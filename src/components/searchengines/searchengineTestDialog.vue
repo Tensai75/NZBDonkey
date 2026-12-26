@@ -16,7 +16,10 @@ const error = ref('')
 watch(showTestSearchEngineDialog, async () => {
   if (showTestSearchEngineDialog.value) {
     try {
-      await searchEngines[engineSettings.value.type as searchEngines.EngineType].getNZB('TEST', engineSettings.value)
+      await searchEngines[engineSettings.value.type as searchEngines.EngineType].testEngine(
+        'TEST',
+        engineSettings.value
+      )
       testingConnection.value = false
       emit('success')
     } catch (e) {

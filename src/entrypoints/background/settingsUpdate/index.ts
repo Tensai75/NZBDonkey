@@ -3,7 +3,7 @@ import { PublicPath } from 'wxt/browser'
 import { browser } from '#imports'
 import log from '@/services/logger/debugLogger'
 
-const versionUpdates: Record<string, () => Promise<void>> = {
+const versionUpdates: Record<string, () => Promise<string | void>> = {
   '1.0.0': async () => await import('./v1_0_0').then((mod) => mod.default()),
   '1.2.0': async () => await import('./v1_2_0').then((mod) => mod.default()),
   '1.3.0': async () => await import('./v1_3_0').then((mod) => mod.default()),
@@ -12,6 +12,7 @@ const versionUpdates: Record<string, () => Promise<void>> = {
   '1.6.0': async () => await import('./v1_6_0').then((mod) => mod.default()),
   '1.7.0': async () => await import('./v1_7_0').then((mod) => mod.default()),
   '1.8.0': async () => await import('./v1_8_0').then((mod) => mod.default()),
+  '1.9.0': async () => await import('./v1_9_0').then((mod) => mod.default()),
   // Add future updates here
 }
 
@@ -24,13 +25,14 @@ export default function (): void {
         const newVersion = browser.runtime.getManifest().version
         let settingsUpdate = false
         let settingsUpdateError = false
+        let settingsUpdatePage: string | void = undefined
         if (oldVersion !== newVersion) {
           log.info(`NZBDonkey has been updated to version v${newVersion}`)
           for (const v in versionUpdates) {
             if (compareVersions(v, '>', oldVersion)) {
               log.info(`migrating settings to v${v}`)
               try {
-                await versionUpdates[v]()
+                settingsUpdatePage = await versionUpdates[v]()
               } catch (error) {
                 log.error(
                   `error migrating settings to v${v}:`,
@@ -44,6 +46,9 @@ export default function (): void {
           await updateVersionInStorage(newVersion)
           if (settingsUpdateError) {
             openInfoPage('UPDATED_WITH_ERROR')
+            return
+          } else if (settingsUpdatePage) {
+            openInfoPage(settingsUpdatePage)
             return
           } else if (settingsUpdate) {
             openInfoPage(oldVersion === '0.7.7' ? 'UPDATED_FROM_V0_7_7' : 'UPDATED')

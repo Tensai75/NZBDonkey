@@ -21,6 +21,10 @@ const OPTIONS: FetchOptions = {
   timeout: 60000,
 }
 
+export const testEngine = async (header: string, settings: SearchEngine): Promise<NZBObject> => {
+  return getNZB(header, settings)
+}
+
 export const getNZB = async (header: string, settings: SearchEngine): Promise<NZBObject> => {
   const engine = settings as EngineWithSettings
   const response = await search(header, setURL(OPTIONS, engine.settings.searchURL, header), engine)
@@ -33,7 +37,7 @@ export const getNZB = async (header: string, settings: SearchEngine): Promise<NZ
   }
 }
 
-const processHtmlResponse = async (response: string, engine: EngineWithSettings): Promise<NZBObject> => {
+export const processHtmlResponse = async (response: string, engine: EngineWithSettings): Promise<NZBObject> => {
   if (engine.settings.groupByPoster) {
     log.info(`grouping NZB files from search engine "${engine.name}"`)
     return await getMergedNzbFromHtml(response, engine)
@@ -45,7 +49,7 @@ const processHtmlResponse = async (response: string, engine: EngineWithSettings)
   return await download(setURL(OPTIONS, engine.settings.downloadURL, nzbID), engine)
 }
 
-const processJsonResponse = async (response: string, engine: EngineWithSettings): Promise<NZBObject> => {
+export const processJsonResponse = async (response: string, engine: EngineWithSettings): Promise<NZBObject> => {
   let jsonResponse: JsonResponse
   try {
     jsonResponse = JSON.parse(response)
@@ -63,7 +67,7 @@ const processJsonResponse = async (response: string, engine: EngineWithSettings)
   return await download(setURL(OPTIONS, engine.settings.downloadURL, nzbID[0] as string), engine)
 }
 
-const getItemfromHtml = (response: string, searchPattern: string, searchGroup: number): string | null => {
+export const getItemfromHtml = (response: string, searchPattern: string, searchGroup: number): string | null => {
   try {
     const re = new RegExp(searchPattern, 'i')
     const match = response.match(re)
@@ -80,7 +84,7 @@ const getItemfromHtml = (response: string, searchPattern: string, searchGroup: n
   return null
 }
 
-const getItemfromJson = (response: JsonResponse, jsonPath: string): unknown[] | null => {
+export const getItemfromJson = (response: JsonResponse, jsonPath: string): unknown[] | null => {
   try {
     const result = jsonpath.query(response, `$.${jsonPath}`)
     return Array.isArray(result) ? result : null
@@ -90,7 +94,7 @@ const getItemfromJson = (response: JsonResponse, jsonPath: string): unknown[] | 
   return null
 }
 
-const getMergedNzbFromHtml = async (html: string, engine: EngineWithSettings): Promise<NZBObject> => {
+export const getMergedNzbFromHtml = async (html: string, engine: EngineWithSettings): Promise<NZBObject> => {
   const results = querySelectorAll(html, engine.settings.resultSelector)
   if (results.length === 0) {
     throw new Error(`no results from search engine "${engine.name}"`)
@@ -111,7 +115,7 @@ const getMergedNzbFromHtml = async (html: string, engine: EngineWithSettings): P
   return downloadMergedNZB(nzbPromises, nzbs)
 }
 
-const getMergedNzbFromJson = async (json: JsonResponse, engine: EngineWithSettings): Promise<NZBObject> => {
+export const getMergedNzbFromJson = async (json: JsonResponse, engine: EngineWithSettings): Promise<NZBObject> => {
   const nzbIDs = jsonpath.query(json, `$.${engine.settings.searchPattern}`)
   const posters = jsonpath.query(json, `$.${engine.settings.posterPattern}`)
   if (nzbIDs.length === 0) {
@@ -133,7 +137,7 @@ const getMergedNzbFromJson = async (json: JsonResponse, engine: EngineWithSettin
   return downloadMergedNZB(nzbPromises, nzbs)
 }
 
-const makeDownloadPromise = (nzbs: NZBObject[], nzbID: string, engine: EngineWithSettings): Promise<void> => {
+export const makeDownloadPromise = (nzbs: NZBObject[], nzbID: string, engine: EngineWithSettings): Promise<void> => {
   return new Promise<void>((resolve, reject) => {
     download(setURL(OPTIONS, engine.settings.downloadURL, nzbID), engine)
       .then((nzbFile) => {
@@ -146,7 +150,7 @@ const makeDownloadPromise = (nzbs: NZBObject[], nzbID: string, engine: EngineWit
   })
 }
 
-const downloadMergedNZB = async (nzbPromises: Promise<void>[], nzbs: NZBObject[]): Promise<NZBObject> => {
+export const downloadMergedNZB = async (nzbPromises: Promise<void>[], nzbs: NZBObject[]): Promise<NZBObject> => {
   const promiseResult = await Promise.allSettled(nzbPromises)
   if (nzbs.length > 0) {
     const mergedNzb = mergeNZBObjects(nzbs)
@@ -156,7 +160,7 @@ const downloadMergedNZB = async (nzbPromises: Promise<void>[], nzbs: NZBObject[]
   }
 }
 
-const querySelectorAll = (html: string, selector: string): string[] => {
+export const querySelectorAll = (html: string, selector: string): string[] => {
   const { document } = parseHTML(html)
   const elements = document.querySelectorAll(selector)
   return Array.from(elements).map((el) => el.innerHTML || '')

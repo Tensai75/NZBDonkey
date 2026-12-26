@@ -440,6 +440,7 @@
     "unknownError": "unknown error",
     "noSearchResults": "no search engine returned a search results ",
     "errorWhileSearching": "error while searching for header \"$1\": $2",
+    "searchEngineRateLimited": "Search engine \"$1\" is rate limiting requests. Please try again later.",
     "skippedByUser": "processing skipped by user",
     "errorWhileProcessing": "error while processing nzb file: $1",
     "noActiveTargets": "no active nzb file targets",
@@ -452,6 +453,7 @@
     "invalidNzblnkLink": "invalid NZBLNK",
     "settingsWereNotPreserved": "Not all settings from the previous version could be migrated and there are new options.",
     "hostPermissionsRequired": "NZBDonkey requires permission to access all websites in order to function properly",
-    "settingsMigrationError": "the migration of the settings has failed"
+    "settingsMigrationError": "the migration of the settings has failed",
+    "settingsNZBKingRemoved": "The search engine NZBKing has been removed and must be added again using your username and password"
   }
 }

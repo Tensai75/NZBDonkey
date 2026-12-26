@@ -41,6 +41,7 @@ export type FetchOptions = {
   data?: RequestInit['body']
   timeout?: number
   responseType?: 'text' | 'blob'
+  credentials?: RequestCredentials
 }
 
 /**
@@ -60,7 +61,7 @@ export const useFetch = async (
   const url = createURL(urlOptions)
   const init: RequestInit = {
     method: options?.data ? 'POST' : 'GET',
-    credentials: 'omit' as RequestCredentials,
+    credentials: options?.credentials ?? 'omit',
     headers: new Headers({
       ...DEFAULT_HEADER,
       ...options?.headers,

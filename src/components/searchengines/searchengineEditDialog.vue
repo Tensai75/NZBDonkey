@@ -7,6 +7,7 @@ import { i18n } from '#i18n'
 import PredefinedSearchEnginesDialog from '@/components/searchengines/defaultSearchEnginesDialog.vue'
 import DefaultEngineSettings from '@/components/searchengines/searchenginesDefaultEngineSettings.vue'
 import EasyNewsEngineSettings from '@/components/searchengines/searchenginesEasyNewsSettings.vue'
+import NzbKingEngineSettings from '@/components/searchengines/searchenginesNzbKingSettings.vue'
 import TestSearchEngineDialog from '@/components/searchengines/searchengineTestDialog.vue'
 import * as searchengines from '@/services/searchengines'
 
@@ -74,6 +75,7 @@ function reset() {
         @rerender="rerenderKey++"
       />
       <EasyNewsEngineSettings v-if="engine.type === 'easyNewsEngine'" v-model:settings="engine" />
+      <NzbKingEngineSettings v-if="engine.type === 'nzbKingEngine'" v-model:settings="engine" />
       <template #footer>
         <div class="flex justify-between gap-4 w-full">
           <div>

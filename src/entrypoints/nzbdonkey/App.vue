@@ -54,6 +54,15 @@ document.title = i18n.t('extension.name')
       </h2>
       <h2 class="text-2xl mb-8 text-center" style="max-width: 1000px">{{ i18n.t('common.checkSettings') }}!</h2>
     </div>
+    <div v-if="hash.startsWith('#NZBKing_REMOVED')">
+      <h2 class="text-3xl font-bold mb-8 text-center" style="max-width: 1000px">
+        {{ i18n.t('common.extensionWasUpdated') }}.
+      </h2>
+      <h2 class="text-3xl font-bold text-yellow-600 mb-8 text-center" style="max-width: 1000px">
+        {{ i18n.t('errors.settingsNZBKingRemoved') }}!
+      </h2>
+      <h2 class="text-2xl mb-8 text-center" style="max-width: 1000px">{{ i18n.t('common.checkSettings') }}!</h2>
+    </div>
     <Button
       :label="i18n.t('common.openSettings')"
       icon="pi pi-cog"
