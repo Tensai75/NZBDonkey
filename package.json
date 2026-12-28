@@ -64,6 +64,6 @@
     "vite-plugin-md-to-html": "^0.0.18",
     "vite-plugin-plain-text": "^1.4.2",
     "vue-tsc": "^2.1.10",
-    "wxt": "^0.20.0"
+    "wxt": "^0.21.5"
   }
 }
