@@ -77,7 +77,7 @@
       "id": "house-of-usenet.com",
       "archiveFileExtensions": ["zip", "rar", "7z", "tar", "gz"],
       "domain": "house-of-usenet.com",
-      "fetchOrigin": "background",
+      "fetchOrigin": "injection",
       "icon": "https://house-of-usenet.com/hou-favicon.svg",
       "isActive": true,
       "isDefault": true,
